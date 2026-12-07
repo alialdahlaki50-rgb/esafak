@@ -1,0 +1,11 @@
+{
+  "name": "إسعافك",
+  "short_name": "إسعافك",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef3f0",
+  "theme_color": "#0a7a4a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
