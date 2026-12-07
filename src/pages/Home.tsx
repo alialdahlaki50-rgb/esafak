@@ -1,9 +1,12 @@
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
 import { ROLE_HOME } from '../lib/status';
 
 export function Home() {
   const { session, profile } = useAuth();
+  const loc = useLocation();
+  // رابط دخول منتهي أو غير صالح يعيد Supabase إلى هنا مع خطأ في الرابط
+  if (!session && loc.hash.includes('error_description')) return <Navigate to={{ pathname: '/login', hash: loc.hash }} replace />;
   if (session && profile) return <Navigate to={ROLE_HOME[profile.role]} replace />;
   return (
     <div className="home">

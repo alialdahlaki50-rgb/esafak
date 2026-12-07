@@ -14,6 +14,7 @@ export function Login() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
 
+  const linkErr = new URLSearchParams(window.location.hash.slice(1)).get('error_description');
   if (session) return <Navigate to={(loc.state as { from?: string })?.from || '/'} replace />;
 
   const normPhone = (p: string) => {
@@ -65,7 +66,13 @@ export function Login() {
           </form>
         ) : (
           <form onSubmit={verify}>
-            <p>أرسلنا رمز دخول إلى <b dir="ltr">{id}</b>.{method === 'email' && ' يمكنك أيضًا الضغط على الرابط داخل الرسالة.'}</p>
+            {method === 'email' ? (
+              <>
+                <p>أرسلنا رسالة دخول إلى <b dir="ltr">{id}</b>.</p>
+                <p><b>افتح الرسالة واضغط الرابط</b> فتدخل مباشرة. افتحها على نفس الجهاز والمتصفح إن أمكن، وإذا لم تجدها فتحقق من مجلد Spam.</p>
+                <p className="muted">إذا كانت الرسالة تحتوي رمزًا من 6 أرقام يمكنك كتابته هنا بدل الرابط:</p>
+              </>
+            ) : <p>أرسلنا رمز دخول إلى <b dir="ltr">{id}</b>.</p>}
             <label htmlFor="lcode">رمز التحقق</label>
             <input id="lcode" dir="ltr" inputMode="numeric" autoComplete="one-time-code" required autoFocus
               value={code} onChange={(e) => setCode(e.target.value)} maxLength={10} />
@@ -74,6 +81,7 @@ export function Login() {
           </form>
         )}
         {err && <p className="err">{err}</p>}
+        {!err && linkErr && !sent && <p className="err">رابط الدخول غير صالح أو انتهت صلاحيته. اطلب رابطًا جديدًا.</p>}
       </div>
       <p className="muted">في حالة طوارئ لا تنتظر التسجيل: اتصل فورًا بالرقم <a href="tel:122">122</a>.</p>
     </div>

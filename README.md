@@ -29,10 +29,15 @@
 3. (اختياري للتجربة) شغّل بنفس الطريقة `supabase/seed.sql` لإضافة مراكز وسيارات تجريبية.
 4. من **Project Settings ← API** انسخ: `Project URL` و `anon public key`. (لا تستخدم `service_role` في الواجهة أبدًا.)
 5. من **Authentication ← URL Configuration**: ضع في Site URL رابط موقعك على Vercel (بعد الخطوة 3)، وأضفه أيضًا في Redirect URLs.
-6. من **Authentication ← Email Templates ← Magic Link**: الصق محتوى `supabase/templates/magic_link.html` حتى تصل رسالة الدخول بالعربي وفيها **رمز من 6 أرقام**. (افعل نفس الشيء لقالب Confirm signup.)
+6. الدخول يعمل برسالة Supabase الافتراضية: يضغط المستخدم **الرابط** داخل الرسالة فيدخل مباشرة. تعديل القالب (رسالة عربية + رمز من 6 أرقام من `supabase/templates/magic_link.html`) متاح فقط بعد ربط SMTP خاص (الخطوة التالية).
+   - **مهم:** مزود البريد الافتراضي في Supabase يرسل فقط إلى بريد أعضاء فريق المشروع، وبحد رسالتين في الساعة. للتجربة مع موظفين ومواطنين آخرين يجب ربط SMTP خاص.
 7. (مستحسن) من **Database ← Extensions** فعّل `pg_cron` ثم شغّل `supabase/optional/cron.sql` لإنهاء مهلة الطلبات على الخادم حتى لو لم تكن أي لوحة مفتوحة.
 
-> ملاحظة: بريد Supabase المجاني محدود بعدد قليل من الرسائل في الساعة. للإطلاق اربط مزود بريد (SMTP) من **Authentication ← SMTP Settings**، أو فعّل الدخول برقم الهاتف (انظر «الإطلاق» أدناه).
+#### ربط SMTP مجاني (Resend أو Brevo)
+1. أنشئ حسابًا في [resend.com](https://resend.com) (مجاني حتى 3000 رسالة شهريًا) أو [brevo.com](https://www.brevo.com).
+2. مع Resend تحتاج نطاقًا (دومين) خاصًا تتحقق منه؛ Brevo يسمح بالإرسال من بريد تتحقق منه بدون نطاق.
+3. في Supabase ← **Authentication ← Emails ← SMTP Settings** فعّل Custom SMTP وضع بيانات المزود (Host, Port, User, Password, Sender email).
+4. بعدها يصبح تعديل القالب متاحًا، والصق `supabase/templates/magic_link.html`.
 
 ### 2) Google Cloud: مفتاح الخرائط
 1. في [console.cloud.google.com](https://console.cloud.google.com) أنشئ مشروعًا وفعّل الفوترة (يوجد رصيد مجاني شهري).
