@@ -7,7 +7,7 @@ import { supabase } from '../lib/supabase';
 import { fmtDate, fmtDuration, fmtTime } from '../lib/format';
 import { ACTIVE, isActive, REQ_STATUS, ROLE_LABEL } from '../lib/status';
 import type { Ambulance, EmergencyRequest, LatLng, Profile, Role } from '../lib/types';
-import { AmbulanceMarker, MapView, PatientMarker, PlaceMarkers } from '../maps/GoogleMap';
+import { AmbulanceMarker, MapView, PatientMarker, PlaceMarkers } from '../maps';
 import { AmbChip, Kpis, ReqChip, useToast } from '../components/ui';
 
 type Tab = 'overview' | 'requests' | 'ambulances' | 'places' | 'users' | 'settings';

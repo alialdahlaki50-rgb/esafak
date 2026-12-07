@@ -8,9 +8,9 @@ import { fmtDate, fmtDuration, fmtKm, fmtMinutes, fmtTime } from '../lib/format'
 import { isActive, REQ_STATUS } from '../lib/status';
 import { beep } from '../lib/sound';
 import type { Ambulance, EmergencyRequest, LatLng, RequestStatus } from '../lib/types';
-import { AmbulanceMarker, MapView, PatientMarker, PlaceMarkers, ambTone } from '../maps/GoogleMap';
-import { RouteLine, useRoute } from '../maps/useRoute';
-import { PlaceSearch, useReverseGeocode } from '../maps/places';
+import { AmbulanceMarker, MapView, PatientMarker, PlaceMarkers, ambTone } from '../maps';
+import { RouteLine, useRoute } from '../maps';
+import { PlaceSearch, useReverseGeocode } from '../maps';
 import { AmbIcon } from '../components/icons';
 import { AmbChip, Modal, ReqChip, Timeline, useToast } from '../components/ui';
 

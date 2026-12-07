@@ -6,7 +6,7 @@
 |---|---|
 | الواجهة | React + TypeScript + Vite |
 | قاعدة البيانات والتحديث اللحظي وتسجيل الدخول | Supabase (PostgreSQL + PostGIS + Realtime + Auth) |
-| الخرائط والمسارات والبحث عن العناوين | Google Maps (Maps JavaScript, Routes, Places, Geocoding) |
+| الخرائط والمسارات والبحث عن العناوين | OpenStreetMap مجانًا (Leaflet + OSRM + Nominatim)، و Google Maps اختياريًا |
 | الاستضافة | Vercel |
 | تطبيق الهاتف | Capacitor |
 
@@ -39,17 +39,12 @@
 3. في Supabase ← **Authentication ← Emails ← SMTP Settings** فعّل Custom SMTP وضع بيانات المزود (Host, Port, User, Password, Sender email).
 4. بعدها يصبح تعديل القالب متاحًا، والصق `supabase/templates/magic_link.html`.
 
-### 2) Google Cloud: مفتاح الخرائط
-1. في [console.cloud.google.com](https://console.cloud.google.com) أنشئ مشروعًا وفعّل الفوترة (يوجد رصيد مجاني شهري).
-2. من **APIs & Services ← Library** فعّل:
-   - Maps JavaScript API
-   - Routes API (لحساب المسار وزمن الوصول)
-   - Places API (New) (للبحث عن العناوين)
-   - Geocoding API (لتحويل الموقع إلى عنوان مقروء)
-3. من **Credentials ← Create credentials ← API key** أنشئ مفتاحًا، ثم **قيّده**:
-   - Application restrictions: *Websites* وأضف `https://YOUR-SITE.vercel.app/*` و `http://localhost:5173/*`
-   - API restrictions: الخدمات الأربع أعلاه فقط.
-4. (اختياري) من **Map Management** أنشئ Map ID من نوع JavaScript/Vector. بدونه يُستخدم `DEMO_MAP_ID` وهو مناسب للتجربة.
+### 2) الخرائط
+المنصة تعمل مباشرة على **OpenStreetMap** المجانية بدون أي حساب أو مفتاح: الخريطة، ومسار القيادة وزمن الوصول (OSRM)، والبحث عن العناوين (Nominatim).
+
+- الخوادم العامة المجانية مناسبة للتجربة والاستخدام المحدود. عند التشغيل الواسع انقل إلى خادم خاص أو مزود مدفوع عبر المتغيرات `VITE_TILE_URL` و `VITE_OSRM_URL` و `VITE_GEOCODER_URL`.
+- **Google Maps اختياري:** إذا توفر لاحقًا حساب فوترة Google من دولة مدعومة (Google Cloud لا يقبل العراق حاليًا)، ضع `VITE_GOOGLE_MAPS_API_KEY` فتتحول المنصة تلقائيًا إلى Google، وفعّل في Google Cloud: Maps JavaScript و Routes و Places (New) و Geocoding.
+- زر «فتح الملاحة» في شاشة الطاقم يفتح تطبيق خرائط Google العادي على الهاتف ولا يحتاج مفتاحًا.
 
 ### 3) Vercel: نشر المنصة
 1. في [vercel.com](https://vercel.com) اختر **Add New ← Project** واستورد مستودع `esafak` من GitHub.
@@ -60,8 +55,6 @@
 |---|---|
 | `VITE_SUPABASE_URL` | Project URL من Supabase |
 | `VITE_SUPABASE_ANON_KEY` | anon public key من Supabase |
-| `VITE_GOOGLE_MAPS_API_KEY` | مفتاح Google |
-| `VITE_GOOGLE_MAP_ID` | Map ID (أو اتركه) |
 
 4. اضغط **Deploy**. بعد كل تعديل في المتغيرات أعد النشر (Redeploy).
 
@@ -117,7 +110,7 @@ supabase/migrations/   مخطط قاعدة البيانات + الصلاحيات
 supabase/seed.sql      بيانات تجريبية
 supabase/templates/    قالب رسالة الدخول بالعربي
 src/lib/               الاتصال بـ Supabase، التحديث اللحظي، الصلاحيات، الأنواع
-src/maps/              مكونات خرائط Google، المسارات، البحث عن العناوين
+src/maps/              الخرائط: osm (الافتراضي المجاني) و google (اختياري)
 src/pages/             واجهات المواطن والمركز والطاقم والإدارة
 ```
 
