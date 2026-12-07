@@ -59,7 +59,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value: AuthState = {
     session, profile, loading, profileError,
     refreshProfile: () => loadProfile(session?.user.id),
-    signOut: async () => { await supabase.auth.signOut(); setProfile(null); },
+    signOut: async () => { // خروج من هذا الجهاز فقط، فلا تنقطع جلساتك على الأجهزة الأخرى.
+      await supabase.auth.signOut({ scope: 'local' }); setProfile(null); },
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
