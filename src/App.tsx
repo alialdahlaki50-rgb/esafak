@@ -5,7 +5,7 @@ import { DataProvider } from './lib/data';
 import { isConfigured } from './lib/env';
 import { ROLE_HOME } from './lib/status';
 import type { Role } from './lib/types';
-import { MapsProvider } from './maps/GoogleMap';
+import { MapsProvider } from './maps';
 import { Layout } from './components/Layout';
 import { Loading, ToastProvider } from './components/ui';
 import { SetupScreen } from './pages/Setup';

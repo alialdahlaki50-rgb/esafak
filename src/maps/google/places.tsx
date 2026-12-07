@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMapsLibrary } from '@vis.gl/react-google-maps';
-import { env } from '../lib/env';
-import type { LatLng } from '../lib/types';
+import { env } from '../../lib/env';
+import type { LatLng } from '../../lib/types';
 
 /** بحث عن عنوان أو مكان (Places API New) لنقل دبوس الموقع إليه */
 export function PlaceSearch({ onPick }: { onPick: (p: LatLng, address: string) => void }) {

@@ -1,15 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useMapsLibrary, useMap } from '@vis.gl/react-google-maps';
-import { distanceKm, roughEtaSec } from '../lib/geo';
-import type { LatLng } from '../lib/types';
+import { distanceKm, roughEtaSec } from '../../lib/geo';
+import type { LatLng } from '../../lib/types';
+import type { RouteInfo } from '../common';
 
-export interface RouteInfo {
-  path: LatLng[];
-  durationSec: number;
-  distanceKm: number;
-  /** google = مسار طرق فعلي من Routes API، estimate = تقدير بخط مستقيم */
-  source: 'google' | 'estimate';
-}
 
 // نقرّب الإحداثيات (~100 م) حتى لا نطلب مسارًا جديدًا مع كل حركة صغيرة، توفيرًا للحصة
 const key = (p: LatLng) => `${p.lat.toFixed(3)},${p.lng.toFixed(3)}`;
@@ -56,7 +50,7 @@ export function useRoute(from?: LatLng | null, to?: LatLng | null): RouteInfo | 
           path: path.length ? path : [from, to],
           durationSec: (r.durationMillis ?? 0) / 1000 || roughEtaSec(distanceKm(from, to)),
           distanceKm: (r.distanceMeters ?? 0) / 1000 || distanceKm(from, to),
-          source: 'google',
+          source: 'road',
         };
         cache.set(k, out);
         setInfo(out);

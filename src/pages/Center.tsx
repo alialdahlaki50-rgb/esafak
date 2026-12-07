@@ -7,7 +7,7 @@ import { api, errMsg } from '../lib/api';
 import { fmtDuration, fmtTime } from '../lib/format';
 import { isActive } from '../lib/status';
 import type { AmbulanceStatus, EmergencyRequest } from '../lib/types';
-import { AmbulanceMarker, MapView, PatientMarker, PlaceMarkers } from '../maps/GoogleMap';
+import { AmbulanceMarker, MapView, PatientMarker, PlaceMarkers } from '../maps';
 import { Alarm } from '../components/Alarm';
 import { AmbChip, Kpis, Loading, ReqChip, useToast } from '../components/ui';
 
