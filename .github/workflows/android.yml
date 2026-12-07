@@ -11,6 +11,8 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       # قيم عامة (تظهر أصلًا داخل المنصة على المتصفح)، ومحمية بسياسات RLS في قاعدة البيانات.
       VITE_SUPABASE_URL: https://zrdcueiawfkqgjxxuhdv.supabase.co
@@ -36,3 +38,13 @@ jobs:
         with:
           name: esafak-android
           path: esafak.apk
+      # على main: ننشر الملف في صفحة Releases برابط ثابت يمكن فتحه من الهاتف مباشرة.
+      - name: Publish latest APK
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: تطبيق إسعافك (Android) - آخر نسخة
+          body: ثبّت esafak.apk على هاتف Android. يُحدَّث تلقائيًا مع كل تحديث للمنصة.
+          prerelease: true
+          files: esafak.apk
