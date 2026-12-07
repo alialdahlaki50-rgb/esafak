@@ -89,7 +89,7 @@ npx supabase start           # يطبق migrations و seed تلقائيًا
 
 مشروع Android موجود في مجلد `android/` (Capacitor، المعرّف `iq.esafak.app`).
 
-**ملف التثبيت APK يُبنى تلقائيًا على GitHub:** افتح تبويب Actions ← «Android APK» ← آخر تشغيل ناجح ← Artifacts ← `esafak-android`، نزّله وفك الضغط ثم ثبّت `esafak.apk` على الهاتف (اسمح بالتثبيت من مصادر غير معروفة).
+**ملف التثبيت APK:** حمّله من الرابط الثابت https://github.com/alialdahlaki50-rgb/esafak/releases/download/android-latest/esafak.apk (يُحدَّث تلقائيًا). أو من تبويب Actions ← «Android APK» ← آخر تشغيل ناجح ← Artifacts ← `esafak-android`، نزّله وفك الضغط ثم ثبّت `esafak.apk` على الهاتف (اسمح بالتثبيت من مصادر غير معروفة).
 
 في التطبيق يكون الدخول **بالرمز المكوّن من 6 أرقام** في رسالة البريد (لذلك يجب أن يحتوي قالب Magic Link على `{{ .Token }}`، انظر `supabase/templates/magic_link.html`).
 
