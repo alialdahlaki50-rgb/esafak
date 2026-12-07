@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { env } from '../lib/env';
 import { useAuth } from '../lib/auth';
+import { isNative, WEB_URL } from '../lib/native';
 
 export function Login() {
   const { session } = useAuth();
@@ -29,7 +30,7 @@ export function Login() {
     e.preventDefault();
     setErr(''); setBusy(true);
     const { error } = method === 'email'
-      ? await supabase.auth.signInWithOtp({ email: id.trim(), options: { emailRedirectTo: window.location.origin } })
+      ? await supabase.auth.signInWithOtp({ email: id.trim(), options: { emailRedirectTo: isNative ? WEB_URL : window.location.origin } })
       : await supabase.auth.signInWithOtp({ phone: normPhone(id) });
     setBusy(false);
     if (error) setErr(/rate/i.test(error.message) ? 'طلبات كثيرة، انتظر دقيقة ثم أعد المحاولة.' : 'تعذّر إرسال الرمز: ' + error.message);
@@ -69,8 +70,14 @@ export function Login() {
             {method === 'email' ? (
               <>
                 <p>أرسلنا رسالة دخول إلى <b dir="ltr">{id}</b>.</p>
-                <p><b>افتح الرسالة واضغط الرابط</b> فتدخل مباشرة. افتحها على نفس الجهاز والمتصفح إن أمكن، وإذا لم تجدها فتحقق من مجلد Spam.</p>
-                <p className="muted">إذا كانت الرسالة تحتوي رمزًا من 6 أرقام يمكنك كتابته هنا بدل الرابط:</p>
+                {isNative ? (
+                  <p><b>اكتب هنا الرمز المكوّن من 6 أرقام</b> الموجود في الرسالة. إذا لم تجدها فتحقق من مجلد Spam.</p>
+                ) : (
+                  <>
+                    <p><b>افتح الرسالة واضغط الرابط</b> فتدخل مباشرة. افتحها على نفس الجهاز والمتصفح إن أمكن، وإذا لم تجدها فتحقق من مجلد Spam.</p>
+                    <p className="muted">إذا كانت الرسالة تحتوي رمزًا من 6 أرقام يمكنك كتابته هنا بدل الرابط:</p>
+                  </>
+                )}
               </>
             ) : <p>أرسلنا رمز دخول إلى <b dir="ltr">{id}</b>.</p>}
             <label htmlFor="lcode">رمز التحقق</label>

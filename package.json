@@ -13,6 +13,8 @@
     "cap:ios": "npm run build && cap sync ios && cap open ios"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.1.0",
     "@supabase/supabase-js": "^2.120.0",
     "@vis.gl/react-google-maps": "^1.10.2",

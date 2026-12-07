@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">إسعافك</string>
+    <string name="title_activity_main">إسعافك</string>
+    <string name="package_name">iq.esafak.app</string>
+    <string name="custom_url_scheme">iq.esafak.app</string>
+</resources>

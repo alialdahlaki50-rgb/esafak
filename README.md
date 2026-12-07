@@ -87,13 +87,19 @@ npx supabase start           # يطبق migrations و seed تلقائيًا
 
 ## تطبيق الهاتف (Android / iOS)
 
-الكود جاهز للتغليف بـ Capacitor (`capacitor.config.ts`):
+مشروع Android موجود في مجلد `android/` (Capacitor، المعرّف `iq.esafak.app`).
+
+**ملف التثبيت APK يُبنى تلقائيًا على GitHub:** افتح تبويب Actions ← «Android APK» ← آخر تشغيل ناجح ← Artifacts ← `esafak-android`، نزّله وفك الضغط ثم ثبّت `esafak.apk` على الهاتف (اسمح بالتثبيت من مصادر غير معروفة).
+
+في التطبيق يكون الدخول **بالرمز المكوّن من 6 أرقام** في رسالة البريد (لذلك يجب أن يحتوي قالب Magic Link على `{{ .Token }}`، انظر `supabase/templates/magic_link.html`).
+
+للبناء محليًا (يتطلب Node 24 و Android Studio):
 ```bash
-npm i @capacitor/android @capacitor/ios @capacitor/geolocation
-npx cap add android          # يتطلب Android Studio
-npx cap add ios              # يتطلب جهاز Mac و Xcode
-npm run cap:android          # بناء وفتح المشروع في Android Studio
+npm run build && npx cap sync android
+npm run cap:android          # يفتح المشروع في Android Studio
 ```
+iOS لاحقًا: `npm i @capacitor/ios && npx cap add ios` (يتطلب جهاز Mac و Xcode وحساب Apple Developer).
+
 عند الانتقال للتطبيق نضيف: إشعارات Push للإنذار حتى والتطبيق مغلق، وتتبع GPS في الخلفية لهاتف الطاقم، وتقييد مفتاح Google لتطبيقي Android/iOS.
 
 ## قبل الإطلاق الفعلي
